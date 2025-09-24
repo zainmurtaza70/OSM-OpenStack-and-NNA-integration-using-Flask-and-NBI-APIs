@@ -1,0 +1,89 @@
+GET Token: (Retrieving Existing token)
+curl --insecure https://OSM IP: OSM Port/osm/admin/v1/tokens -H "Accept: application/json"  -H "Authorization: Bearer 5ynBowmBfFyX0JmwXSyDoh9psoHJX8kW"
+
+
+POST Token: (Creating new Authentication token using an authentication token)
+curl -X POST --insecure https://OSM IP: OSM Port/osm/admin/v1/tokens -H "Authorization: Bearer 5ynBowmBfFyX0JmwXSyDoh9psoHJX8kW" -d "[post data]"
+
+
+POST Token: (Creating new Authentication token without using an authentication token)
+curl --insecure --location 'https://OSM IP: OSM Port/osm/admin/v1/tokens' --header 'Content-Type: application/json' --data '{
+"username": "admin",
+"password": "admin",
+"project_id" : "admin"
+}'
+
+
+GET Command for all VNFDs:
+curl --insecure https://OSM IP: OSM Port/osm/vnfpkgm/v1/vnf_packages -H "Accept: application/json"  -H "Authorization: Bearer 5ynBowmBfFyX0JmwXSyDoh9psoHJX8kW"
+
+
+
+GET Command for a specific VNFD: (with token)
+curl --insecure https://OSM IP: OSM Port/osm/vnfpkgm/v1/vnf_packages/1a0c6429-54af-42ef-a2b1-230dafddc40f -H "Accept: application/json"  -H "Authorization: Bearer bdNjEJPXRvoSthrx0CohBTd6nmM2qEem" 
+
+POST Command for a specific VNFD Package:
+
+curl --insecure -X POST "https://OSM IP: OSM Port/osm/vnfpkgm/v1/vnf_packages_content" \
+  -H "accept: application/json" \
+  -H "Authorization: Bearer QcmbxiLkoOZBOtMj8tfJmYJFWpdOrWG2" \
+  -H "Content-Type: application/zip" \
+  --data-binary @/home/xr-osm-zain/osm-packages/TestVNF.zip
+
+
+POST Command for a specific NSD Package
+curl --insecure -X POST "https://OSM IP: OSM Port/osm/nsd/v1/ns_descriptors_content" \
+  -H "accept: application/json" \
+  -H "Authorization: Bearer QcmbxiLkoOZBOtMj8tfJmYJFWpdOrWG2" \
+  -H "Content-Type: application/zip" \
+  --data-binary @/home/xr-osm-zain/osm-packages/TestNSDNBI.zip
+  
+  
+
+GET Command For Network Service Instances (with token)
+curl --insecure https://OSM IP: OSM Port/osm/nslcm/v1/ns_instances -H 'Content-Type:  application/json' -H "Accept: application/json"  -H "Authorization: Bearer gTvkm4snmXOrMKHCveC26nTflvgFpJgO"
+
+
+POST Command to create a NS Instannce
+
+curl --insecure -X POST "https://OSM IP: OSM Port/osm/nslcm/v1/ns_instances" \
+-H "accept: application/json" \
+-H "Authorization: Bearer QcmbxiLkoOZBOtMj8tfJmYJFWpdOrWG2" \
+-H "Content-Type: application/json" \
+-d '{
+    "nsName": "Zain_NBI_Final_Testing",
+    "nsdId": "ad482d19-4f3d-48ba-8e47-67faf618828e",
+    "vimAccountId": "f267a234-2dec-4e10-a4b9-9f1b8a94e0de",
+    "nsDescription": "Final Test for NBI API",
+    "additionalParamsForNs": {
+        "additionalProp1": {}
+    }
+}'
+
+POST Command to instantiate a NS Instance
+
+curl --insecure -X POST "https://OSM IP: OSM Port/osm/nslcm/v1/ns_instances/d3332536-f5d9-4a17-b664-2192c5914c18/instantiate" \
+-H "accept: application/json" \
+-H "Authorization: Bearer QcmbxiLkoOZBOtMj8tfJmYJFWpdOrWG2" \
+-H "Content-Type: application/json" \
+-d '{
+    "nsName": "Zain_NBI_Final_Testing",
+    "nsdId": "ad482d19-4f3d-48ba-8e47-67faf618828e",
+    "vimAccountId": "f267a234-2dec-4e10-a4b9-9f1b8a94e0de",
+    "nsDescription": "Final Test for NBI API",
+    "additionalParamsForNs": {
+        "additionalProp1": {}
+    }
+}'
+
+
+
+
+
+
+
+
+
+
+
+
